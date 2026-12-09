@@ -364,13 +364,6 @@
     card.appendChild(nameFld);
 
     var tools = el("div", "itools");
-    if (it.draft) {
-      var dch = el("button", "chip draft", "سعر مبدئي");
-      dch.type = "button";
-      dch.title = "السعر ده مش من منيو المطعم. عدّله للسعر الحقيقي وبعدين دوس هنا تشيل العلامة.";
-      dch.addEventListener("click", function () { it.draft = false; queueSave(); render(); });
-      tools.appendChild(dch);
-    }
     var up = el("button", "chip", "↑ فوق"); up.type = "button";
     up.addEventListener("click", function () { move(M.categories, ci, -1); });
     var dn = el("button", "chip", "↓ تحت"); dn.type = "button";
@@ -451,6 +444,13 @@
     box.appendChild(head);
 
     var tools = el("div", "itools");
+    if (it.draft) {
+      var dch = el("button", "chip draft", "سعر مبدئي");
+      dch.type = "button";
+      dch.title = "السعر ده مش من منيو المطعم. عدّله للسعر الحقيقي وبعدين دوس هنا تشيل العلامة.";
+      dch.addEventListener("click", function () { it.draft = false; queueSave(); render(); });
+      tools.appendChild(dch);
+    }
     var more = el("button", "chip", "تفاصيل"); more.type = "button";
     more.addEventListener("click", function () { box.classList.toggle("open"); });
     var off = el("button", "chip" + (it.unavailable ? " on" : ""), it.unavailable ? "خلصان" : "متاح");
