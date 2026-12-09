@@ -66,6 +66,10 @@
   .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;
         padding:6px 11px;font-size:12.5px;background:transparent;color:var(--muted);cursor:pointer}
   .chip.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .chip.draft{background:#FFF4D6;color:#8A5A00;border-color:#F0CE7A;font-weight:700}
+  .draft-note{background:#FFF9EA;border:1px solid #F0CE7A;color:#7A5200;border-radius:12px;
+    padding:11px 13px;font-size:13px;line-height:1.7;margin:0 0 14px}
+  .draft-note b{display:block;margin-bottom:3px}
   .more{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
   .item.open .more,.cat-open .more{display:block}
   .sz{display:grid;grid-template-columns:1fr 74px 28px;gap:6px;margin-bottom:6px;align-items:center}
@@ -117,6 +121,12 @@
   </div>
   <main>
     <div class="off-line" id="offLine" hidden>مش قادر أوصل للخادم. التعديلات على الشاشة بس، ولو قفلت الصفحة هتضيع. جرّب تاني بعد شوية.</div>
+
+    <div class="draft-note" id="draftNote" hidden>
+      <b>الأسعار اللي عليها «سعر مبدئي» مش أسعار حقيقية.</b>
+      دي أسعار مؤقتة كتبناها لحد ما تتأكد من منيو المطعم. عدّل السعر الحقيقي وبعدين دوس على الشيب عشان تشيل العلامة.
+      متطبعش المنيو ولا تقول سعر لحد ما كل العلامات دي تتشال.
+    </div>
 
     <section class="card">
       <h2>بيانات المكان</h2>
@@ -327,6 +337,15 @@
     var wrap = $("#cats");
     wrap.innerHTML = "";
     (M.categories || []).forEach(function (cat, ci) { wrap.appendChild(catCard(cat, ci)); });
+    var drafts = 0;
+    (M.categories || []).forEach(function (c) { (c.items || []).forEach(function (i) { if (i.draft) drafts++; }); });
+    var dn = $("#draftNote");
+    if (dn) {
+      dn.hidden = !drafts;
+      var cnt = dn.querySelector(".dcnt");
+      if (!cnt) { cnt = el("span", "dcnt"); dn.appendChild(cnt); }
+      cnt.textContent = drafts ? "فاضل " + drafts + " صنف بسعره المبدئي." : "";
+    }
   }
 
   function catCard(cat, ci) {
@@ -345,6 +364,13 @@
     card.appendChild(nameFld);
 
     var tools = el("div", "itools");
+    if (it.draft) {
+      var dch = el("button", "chip draft", "سعر مبدئي");
+      dch.type = "button";
+      dch.title = "السعر ده مش من منيو المطعم. عدّله للسعر الحقيقي وبعدين دوس هنا تشيل العلامة.";
+      dch.addEventListener("click", function () { it.draft = false; queueSave(); render(); });
+      tools.appendChild(dch);
+    }
     var up = el("button", "chip", "↑ فوق"); up.type = "button";
     up.addEventListener("click", function () { move(M.categories, ci, -1); });
     var dn = el("button", "chip", "↓ تحت"); dn.type = "button";
