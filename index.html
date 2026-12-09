@@ -298,6 +298,10 @@ window.MENU = {
 
   @media (min-width:900px){
     .topbar-in{height:64px}
+    .hero.no-media{grid-template-columns:1fr}
+    .hero.no-media .hero-card{max-width:760px;margin-inline:auto}
+    .cat.nophoto{grid-template-columns:1fr;column-gap:0}
+    .cat.nophoto .cat-h,.cat.nophoto .rows{grid-column:1}
     .hero{grid-template-columns:1.04fr .96fr;gap:18px;align-items:stretch;padding-top:22px}
     .hero-media{order:0;height:auto;min-height:430px}
     .hero-card{margin:0;padding:46px 44px;display:flex;flex-direction:column;justify-content:center}
@@ -497,6 +501,7 @@ function boot(M) {
     var photos = (cat.items || []).filter(function (x) { return x.photo; });
     var plain = (cat.items || []).filter(function (x) { return !x.photo; });
 
+    if (!photos.length) sec.classList.add("nophoto");
     if (photos.length) {
       var grid = t("div", "pgrid");
       photos.forEach(function (it) {
